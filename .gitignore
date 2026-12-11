@@ -1,0 +1,35 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Large model weights & local inference binaries
+models/
+*.gguf
+*.bin
+bin/
+
+# Runtime data, SQLite databases & logs
+data/
+*.db
+*.sqlite
+*.sqlite3
+logs/
+*.log
+
+# Scratch & generated reports
+scratch/*.pdf
+system_info.pdf
+system_hardware_info.pdf
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

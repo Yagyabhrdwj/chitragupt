@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chitragupt (चित्रगुप्त) - Autonomous Local AI Agent</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <div id="app">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <button class="new-chat-btn" id="new-chat-btn">
+          <span>＋</span> New Task
+        </button>
+      </div>
+
+      <div class="sidebar-sections">
+        <!-- Persistent Sessions -->
+        <div>
+          <div class="section-label">Conversations</div>
+          <ul class="session-list" id="session-list">
+            <!-- Populated via app.js -->
+          </ul>
+        </div>
+
+        <!-- Continuous Learning & Domain Mastery -->
+        <div>
+          <div class="section-label" style="display: flex; justify-content: space-between; align-items: center;">
+            <span>Learned Domain Mastery</span>
+            <span style="color: var(--accent-cyan); font-size: 10px;">ADAPTIVE</span>
+          </div>
+          <div class="domain-mastery-list" id="domain-mastery-list">
+            <!-- Populated via app.js -->
+          </div>
+        </div>
+
+        <!-- Learned User Preferences -->
+        <div>
+          <div class="section-label">Learned Habits & Guidelines</div>
+          <ul class="user-pref-list" id="user-pref-list">
+            <!-- Populated via app.js -->
+          </ul>
+        </div>
+
+        <!-- Persistent Tasks History -->
+        <div>
+          <div class="section-label">Recent Completed Tasks</div>
+          <ul class="task-list" id="task-list">
+            <!-- Populated via app.js -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- Real-Time Hardware Gauges -->
+      <div class="sidebar-footer">
+        <div class="hw-item">
+          <div class="hw-label">
+            <span>CPU Load</span>
+            <span class="hw-val" id="hw-cpu-val">--%</span>
+          </div>
+          <div class="hw-bar-bg">
+            <div class="hw-bar-fill" id="hw-cpu-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="hw-item">
+          <div class="hw-label">
+            <span>System RAM</span>
+            <span class="hw-val" id="hw-ram-val">-- GB</span>
+          </div>
+          <div class="hw-bar-bg">
+            <div class="hw-bar-fill" id="hw-ram-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="hw-item">
+          <div class="hw-label">
+            <span>GPU VRAM (NVIDIA)</span>
+            <span class="hw-val" id="hw-gpu-val">-- MB</span>
+          </div>
+          <div class="hw-bar-bg">
+            <div class="hw-bar-fill" id="hw-gpu-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CHAT & EXECUTION CANVAS -->
+    <main class="main-area">
+      <!-- TOP NAVBAR -->
+      <header class="navbar">
+        <div class="nav-left">
+          <button class="sidebar-toggle-btn" id="sidebar-toggle-btn" title="Toggle Sidebar">☰</button>
+          
+          <div class="brand-wrapper">
+            <span class="brand-title">CHITRAGUPT</span>
+            <span class="brand-subtitle">चित्रगुप्त</span>
+          </div>
+
+          <div class="status-badge" title="Model is warm and loaded into dedicated NVIDIA CUDA memory">
+            <div class="status-pulse"></div>
+            <span>CUDA Active</span>
+          </div>
+        </div>
+
+        <div class="nav-right">
+          <!-- Mode Selector -->
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <label style="font-size: 11px; color: var(--text-muted); font-weight: 600;">MODE:</label>
+            <select class="select-control" id="mode-select">
+              <option value="pipeline">⚡ Pipeline (Fast Batch)</option>
+              <option value="autonomous">🤖 Autonomous (ReAct)</option>
+              <option value="hermes">📜 Hermes Agent (XML)</option>
+              <option value="coding">💻 Coding Assistant</option>
+              <option value="system">⚙️ System Management</option>
+              <option value="conversational">💬 Conversational</option>
+            </select>
+          </div>
+
+          <!-- Model Selector -->
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <label style="font-size: 11px; color: var(--text-muted); font-weight: 600;">MODEL:</label>
+            <select class="select-control" id="model-select">
+              <!-- Populated dynamically via app.js -->
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <!-- CHAT MESSAGE CANVAS -->
+      <div class="chat-container" id="chat-container">
+        <!-- Welcome Hero Screen -->
+        <div class="welcome-hero" id="welcome-hero">
+          <div class="welcome-logo">चित्र</div>
+          <h1 class="welcome-title">Welcome to Chitragupt</h1>
+          <p class="welcome-desc">
+            Your autonomous, 100% offline local AI operating agent with high-speed multi-phase pipelines,
+            hardware optimization, and intermediate tool execution.
+          </p>
+
+          <div class="suggestion-grid">
+            <div class="suggestion-card" onclick="handleSuggestion('What is 15 * 18?')">
+              <div class="suggestion-card-title">⚡ Math & Arithmetic</div>
+              <div class="suggestion-card-desc">Execute calculate_math in fast pipeline mode</div>
+            </div>
+
+            <div class="suggestion-card" onclick="handleSuggestion('Use get_system_info to check available RAM and GPU status')">
+              <div class="suggestion-card-title">🖥️ Hardware Inspection</div>
+              <div class="suggestion-card-desc">Query CPU, RAM, and NVIDIA GTX 1650 metrics</div>
+            </div>
+
+            <div class="suggestion-card" onclick="handleSuggestion('Scan the current project directory and list the files')">
+              <div class="suggestion-card-title">📂 Workspace Exploration</div>
+              <div class="suggestion-card-desc">Inspect repository files and directory structure</div>
+            </div>
+
+            <div class="suggestion-card" onclick="handleSuggestion('Write a quick Python script to calculate prime numbers up to 50')">
+              <div class="suggestion-card-title">🐍 Python Execution</div>
+              <div class="suggestion-card-desc">Generate, execute, and validate Python code locally</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM FLOATING PROMPT INPUT BAR -->
+      <footer class="input-area">
+        <div class="input-container">
+          <textarea
+            class="prompt-textarea"
+            id="prompt-input"
+            rows="1"
+            placeholder="Ask anything or state an objective (e.g. solve assignment questions, inspect files, calculate math)..."
+          ></textarea>
+
+          <div class="input-actions">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <div class="input-mode-tag">
+                <span>●</span>
+                <span id="mode-tag-name">pipeline</span>
+              </div>
+              <button class="voice-toggle-btn" id="voice-auto-speak-btn" title="Toggle Auto-Voice Responses (Text-to-Speech)">🔊 Voice Off</button>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <button class="voice-btn" id="voice-input-btn" title="Voice Command (Click to Speak)">🎙️</button>
+              <button class="send-btn" id="send-btn" title="Send (Enter)">➤</button>
+            </div>
+          </div>
+        </div>
+        <div class="input-hint">Press Enter to send, Shift+Enter for new line</div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
+

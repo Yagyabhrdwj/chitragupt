@@ -1,0 +1,77 @@
+# Chitragupt Central Configuration
+app_name: "Chitragupt"
+version: "1.0.0"
+offline_mode: true         # Strict offline operation (no external internet requests)
+
+hardware:
+  prefer_dedicated_gpu: true
+  preferred_vendor: "nvidia"
+  preferred_backend: "cuda"
+  allow_integrated_gpu: false
+  allow_cpu_fallback: true
+  automatic_device_selection: true
+
+models:
+  directory: "models"
+  active_model: "Qwen3-4B-Q4_K_M.gguf"
+  auto_discover: true
+  search_subdirectories: true
+  search_paths:
+    - "models"
+    - "models\\Qwen"
+    - "models\\Llama"
+    - "models\\Gemma"
+
+inference:
+  backend: "llama.cpp"
+  server_executable: "d:\\Code\\Projects\\Chitragupt\\bin\\llama\\llama-server.exe"
+  host: "127.0.0.1"
+  port: 8080
+  gpu_layers: 32           # Upper cap when dGPU fits; auto-clamped to VRAM or 0 on CPU-only PCs
+  slots: 1                 # Single slot for local agent (saves 75% KV cache VRAM)
+  context_length: 4096     # Safe working context for both 4GB VRAM and 8GB+ system RAM
+  kv_cache_type_k: "q8_0"  # Quantized KV cache for compact VRAM footprint
+  kv_cache_type_v: "q8_0"
+  flash_attention: true
+  auto_start_server: true
+  health_check_timeout: 40
+  chat_template: "chatml"  # chatml eliminates rambling think tags for ultra-fast agent execution
+
+sampling:
+  temperature: 0.2
+  top_p: 0.95
+  max_tokens: 2048
+  repetition_penalty: 1.05
+
+agent:
+  default_mode: "pipeline"    # pipeline (fast batch execution), autonomous, conversational, coding, system
+  show_thinking: false       # Keep model thinking internal in backend; hide <think> tags from screen
+  max_iterations: 15
+  execution_timeout: 600      # Max seconds per full multi-step task (10 minutes for local inference)
+  step_timeout: 60           # Max seconds per single tool execution
+  max_pipeline_phases: 3     # Max sequential batch phases for complex multi-task projects
+  require_plan_for_complex_tasks: true
+
+security:
+  confirm_destructive: true
+  allowed_directories:
+    - "d:\\Code\\Projects\\Chitragupt"
+    - "d:\\Code\\Projects"
+  restricted_commands:
+    - "rmdir /s /q c:\\"
+    - "del /f /s /q c:\\"
+    - "format"
+    - "diskpart"
+    - "shutdown"
+    - "reg delete"
+
+memory:
+  database_path: "d:\\Code\\Projects\\Chitragupt\\data\\chitragupt.db"
+  max_recent_messages: 20
+  context_prune_threshold: 0.85 # Prune context when usage reaches 85%
+  enable_user_learning: true    # Continuously learn user traits, preferences & domain mastery
+
+logging:
+  level: "INFO"
+  log_file: "d:\\Code\\Projects\\Chitragupt\\logs\\chitragupt.log"
+  audit_file: "d:\\Code\\Projects\\Chitragupt\\logs\\audit.log"
